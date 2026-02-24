@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back - Login</title>
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .site-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(165, 180, 252, 0.15), rgba(99, 102, 241, 0.15));
+            border: 1px solid rgba(165, 180, 252, 0.35);
+            border-radius: 999px;
+            padding: 8px 18px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: #c7d2fe;
+            animation: badgePulse 3s ease-in-out infinite;
+            cursor: default;
+        }
+
+        .site-badge i {
+            font-size: 14px;
+            color: #fbbf24;
+            animation: spinStar 4s linear infinite;
+        }
+
+        .site-badge span {
+            background: linear-gradient(90deg, #e0e7ff, #a5b4fc, #818cf8);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerText 3s linear infinite;
+        }
+
+        @keyframes badgePulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0px rgba(99, 102, 241, 0);
+            }
+
+            50% {
+                box-shadow: 0 0 18px rgba(99, 102, 241, 0.45);
+            }
+        }
+
+        @keyframes spinStar {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.2);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        @keyframes shimmerText {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background dynamic shapes -->
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+    <div class="background-shape shape-3"></div>
+
+    <main class="login-container">
+        <div style="text-align: center;">
+            <div class="site-badge">
+                <i class="fa-solid fa-star"></i>
+                <span>Summer's &amp; Austin's 1st Game Website</span>
+            </div>
+        </div>
+        <header class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Please enter your details to sign in.</p>
+        </header>
+
+        <form id="login-form" novalidate>
+            <div class="input-group">
+                <i class="fa-solid fa-envelope icon"></i>
+                <input type="email" id="email" required placeholder=" " autocomplete="email">
+                <label for="email">Email address</label>
+                <div class="error-message" id="email-error">Please enter a valid email</div>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock icon"></i>
+                <input type="password" id="password" required placeholder=" " autocomplete="current-password">
+                <label for="password">Password</label>
+                <button type="button" class="password-toggle" id="toggle-password"
+                    aria-label="Toggle password visibility">
+                    <i class="fa-regular fa-eye"></i>
+                </button>
+                <div class="error-message" id="password-error">Password must be at least 8 characters</div>
+            </div>
+
+            <div class="form-actions">
+                <label class="remember-me">
+                    <input type="checkbox" id="remember">
+                    <span class="checkmark"></span>
+                    Remember me
+                </label>
+                <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+                <span class="btn-text">Sign In</span>
+                <span class="loader hidden"></span>
+            </button>
+
+            <div class="social-login">
+                <p>Or continue with</p>
+                <div class="social-buttons">
+                    <button type="button" class="social-btn google" aria-label="Sign in with Google">
+                        <i class="fa-brands fa-google"></i>
+                    </button>
+                    <button type="button" class="social-btn apple" aria-label="Sign in with Apple">
+                        <i class="fa-brands fa-apple"></i>
+                    </button>
+                    <button type="button" class="social-btn github" aria-label="Sign in with GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <footer class="login-footer">
+            <p>Don't have an account? <a href="#">Sign up for free</a></p>
+        </footer>
+    </main>
+
+    <!-- JS File -->
+    <script src="script.js"></script>
+</body>
+
+</html>

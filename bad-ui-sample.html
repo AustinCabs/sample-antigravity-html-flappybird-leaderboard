@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>THE LOGIN PAGE</title>
+    <style>
+        /* Unfriendly CSS choices */
+        body {
+            background-color: #0000FF;
+            /* Blinding blue background */
+            color: #FF0000;
+            /* Red text on blue background - terrible contrast */
+            font-family: "Comic Sans MS", "Times New Roman", serif;
+            /* Mixed, unprofessional fonts */
+            margin: 0;
+            padding: 50px;
+        }
+
+        .container {
+            width: 90%;
+            /* Too wide, hard to read across */
+            border: 5px dashed #00FF00;
+            /* Neon green dashed border */
+            background-color: #FFFF00;
+            /* Yellow box inside blue background */
+            padding: 2px;
+            /* Way too little padding, elements touching edge */
+        }
+
+        h1 {
+            font-size: 10px;
+            /* Important text is tiny */
+            text-align: right;
+            /* Aligned weirdly */
+            text-transform: lowercase;
+            letter-spacing: -1px;
+            /* Mashed together */
+            animation: blinker 0.5s linear infinite;
+            /* Annoying blinking */
+        }
+
+        @keyframes blinker {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        p {
+            font-size: 8px;
+            /* Unreadable instructions */
+            color: #FFFF00;
+            /* Yellow text on yellow background... invisible! */
+        }
+
+        /* The Form */
+        form {
+            display: flex;
+            flex-direction: column-reverse;
+            /* Everything is upside down */
+        }
+
+        /* Inputs */
+        input[type="text"],
+        input[type="password"] {
+            border: none;
+            border-bottom: 1px solid #ccc;
+            outline: none;
+            background: transparent;
+            font-size: 24px;
+            /* Huge input text */
+            color: #000;
+            margin-bottom: 40px;
+            /* Too much spacing */
+            width: 15%;
+            /* Too narrow to see full email */
+        }
+
+        input:hover {
+            transform: translateX(10px);
+            /* Runs away when you try to hover */
+            transition: 0.1s;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0000FF;
+            text-decoration: line-through;
+            /* Strikethrough on labels */
+        }
+
+        /* Specific Button Awfulness */
+        button {
+            margin-top: -500px;
+            /* Moved randomly off its expected position */
+            background-color: red;
+            color: red;
+            /* Text color matches background color */
+            border: 10px ridge purple;
+            padding: 1px 2px;
+            /* Tiny click area */
+            cursor: wait;
+            /* Mouse cursor looks like it's loading / broken */
+            font-size: 6px;
+        }
+
+        button:active {
+            display: none;
+            /* Disappears when clicked */
+        }
+
+        .checkbox-container {
+            margin: 50px 0;
+        }
+
+        /* Confusing copy */
+        .confusing-text {
+            color: #000;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>PLEASE DO THE LOGIN HERE</h1>
+        <p>Instructions: enter your personal identification phrase in the second box below the top box.</p>
+
+        <form action="#" method="get">
+
+            <button type="submit">Submit Details Now</button>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="confuse" checked>
+                <!-- Double negative, confusing phrasing -->
+                <label for="confuse" class="confusing-text" style="text-decoration: none;">Don't NOT forget to uncheck
+                    this if you don't wish to not be remembered.</label>
+            </div>
+
+            <label for="pwd">SECRET WORD</label>
+            <input type="password" id="pwd" placeholder="...">
+
+            <label for="mail">ELECTRONIC MAIL</label>
+            <input type="text" id="mail" value="email@example"> <!-- Pre-filled with invalid data -->
+
+        </form>
+
+        <marquee scrollamount="20" style="color: black; font-weight: bold; font-size: 14px;">Warning: your session will
+            expire in 0.5 seconds.</marquee>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        // Simple authentication check
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Welcome</title>
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Specific Dashboard Styles */
+        .dashboard-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--surface-color);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            /* Reveal Entry Animation */
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUpFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin: 40px 20px;
+        }
+
+        /* Adjust body for dashboard scrolling if needed */
+        body {
+            align-items: flex-start;
+            padding-top: 5vh;
+            overflow-y: auto;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 24px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            /* Beautiful Text Gradient */
+            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            /* Red tint on hover */
+            border-color: var(--error-color);
+            color: #fca5a5;
+        }
+
+        .game-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            /* Primary color tint on hover */
+            border-color: var(--primary-color);
+            color: #a5b4fc;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .dashboard-card {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .recent-activity {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 8px;
+        }
+
+        .recent-activity h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+
+        .activity-details flex {
+            flex-direction: column;
+        }
+
+        .activity-title {
+            font-weight: 500;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .activity-time {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 32px 24px;
+                max-width: 95%;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .user-profile {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background dynamic shapes -->
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+    <div class="background-shape shape-3"></div>
+
+    <main class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Overview Dashboard</h1>
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <div style="font-weight: 600; font-size: 16px;">Player Account</div>
+                    <div id="user-email-display" style="font-size: 13px; color: var(--text-secondary);">user@example.com
+                    </div>
+                </div>
+                <a href="flappy-bird.html" class="header-btn game-btn" style="margin-left: 16px;">
+                    <i class="fa-solid fa-gamepad"></i> Play Flappy Bird
+                </a>
+                <a href="index.html" class="header-btn logout-btn" onclick="sessionStorage.removeItem('isLoggedIn');"
+                    style="margin-left: 16px;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <section class="dashboard-grid">
+            <div class="dashboard-card" id="card-pb">
+                <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="card-title">My Personal Best</div>
+                <div class="card-value" id="stat-pb">0</div>
+            </div>
+            <div class="dashboard-card" id="card-rank">
+                <div class="card-icon"><i class="fa-solid fa-ranking-star"></i></div>
+                <div class="card-title">My Global Rank</div>
+                <div class="card-value" id="stat-rank">Unranked</div>
+            </div>
+            <div class="dashboard-card" id="card-global-high">
+                <div class="card-icon"><i class="fa-solid fa-earth-americas"></i></div>
+                <div class="card-title">Global High Score</div>
+                <div class="card-value" id="stat-global-high">0</div>
+            </div>
+            <div class="dashboard-card" id="card-total-players">
+                <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
+                <div class="card-title">Total Players</div>
+                <div class="card-value" id="stat-total-players">0</div>
+            </div>
+        </section>
+
+        <section class="recent-activity">
+            <h2><i class="fa-solid fa-trophy" style="color: #fbbf24; margin-right: 8px;"></i> Flappy Bird Leaderboard
+            </h2>
+            <div id="leaderboard-container">
+                <!-- Leaderboard items will be injected here via JS -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Display User Email
+            const emailDisplay = document.getElementById('user-email-display');
+            const currentUserEmail = sessionStorage.getItem('userEmail');
+            if (currentUserEmail && emailDisplay) {
+                emailDisplay.textContent = currentUserEmail;
+            }
+
+            // Load and display leaderboard
+            const leaderboardContainer = document.getElementById('leaderboard-container');
+            const leaderboardData = JSON.parse(localStorage.getItem('floppyBirdLeaderboard')) || {};
+
+            // Convert object to array and sort by descending score
+            const sortedLeaderboard = Object.entries(leaderboardData)
+                .map(([email, score]) => ({ email, score }))
+                .sort((a, b) => b.score - a.score);
+
+            if (sortedLeaderboard.length === 0) {
+                leaderboardContainer.innerHTML = `
+                    <div class="activity-item" style="justify-content: center; color: var(--text-secondary);">
+                        No scores yet. Play the game to set a high score!
+                    </div>
+                `;
+            } else {
+                let html = '';
+                sortedLeaderboard.forEach((player, index) => {
+                    // Assign a special icon for top players
+                    let icon = '<i class="fa-solid fa-medal"></i>';
+                    let iconColor = 'var(--text-secondary)';
+
+                    if (index === 0) iconColor = '#fbbf24'; // Gold
+                    else if (index === 1) iconColor = '#94a3b8'; // Silver
+                    else if (index === 2) iconColor = '#b45309'; // Bronze
+
+                    html += `
+                        <div class="activity-item">
+                            <div class="activity-icon" style="color: ${iconColor};">
+                                ${icon}
+                            </div>
+                            <div class="activity-details" style="flex: 1;">
+                                <div class="activity-title">${player.email}</div>
+                                <div class="activity-time">Rank #${index + 1}</div>
+                            </div>
+                            <div style="font-size: 24px; font-weight: 700; color: #a5b4fc;">
+                                ${player.score}
+                            </div>
+                        </div>
+                    `;
+                });
+                leaderboardContainer.innerHTML = html;
+            }
+
+            // Update Top Grid Stat Cards
+            const myPersonalBest = leaderboardData[currentUserEmail] || 0;
+            const globalHighScore = sortedLeaderboard.length > 0 ? sortedLeaderboard[0].score : 0;
+            const totalPlayers = sortedLeaderboard.length;
+
+            // Find user rank
+            let myRank = "Unranked";
+            const rankIndex = sortedLeaderboard.findIndex(p => p.email === currentUserEmail);
+            if (rankIndex !== -1) {
+                myRank = "#" + (rankIndex + 1);
+            }
+
+            // Inject into DOM
+            document.getElementById('stat-pb').textContent = myPersonalBest;
+            document.getElementById('stat-rank').textContent = myRank;
+            document.getElementById('stat-global-high').textContent = globalHighScore;
+            document.getElementById('stat-total-players').textContent = totalPlayers;
+        });
+    </script>
+</body>
+
+</html>

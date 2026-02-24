@@ -1,0 +1,537 @@
+/* CSS Variables for theming and consistency */
+:root {
+    --bg-color: #0f172a;               /* Dark Slate */
+    --primary-color: #6366f1;          /* Indigo */
+    --primary-hover: #4f46e5;          /* Darker Indigo */
+    --text-primary: #f8fafc;           /* Anti-flash White */
+    --text-secondary: #94a3b8;         /* Cool Gray */
+    --surface-color: rgba(30, 41, 59, 0.7); /* Translucent Slate */
+    --border-color: rgba(255, 255, 255, 0.1); /* Subtle white border */
+    --error-color: #ef4444;            /* Red */
+    --success-color: #10b981;          /* Emerald */
+    --input-bg: rgba(15, 23, 42, 0.6);   /* Dark input bg */
+}
+
+/* Reset and basic setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Hide floating shapes overflowing */
+    position: relative;
+    /* Add subtle animated grain/gradient backround if desired, keeping simple dark mode here */
+}
+
+/* Dynamic Animated Background Shapes */
+.background-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px); /* Heavy blur for soft glow */
+    z-index: -1;
+    animation: float 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shape-1 {
+    width: 45vw; /* Responsive sizing */
+    height: 45vw;
+    background: rgba(99, 102, 241, 0.35); /* Indigo glow */
+    top: -20%;
+    right: -10%;
+}
+
+.shape-2 {
+    width: 35vw;
+    height: 35vw;
+    background: rgba(236, 72, 153, 0.25); /* Pink glow */
+    bottom: -10%;
+    left: -15%;
+    animation-delay: -5s;
+    animation-direction: alternate-reverse;
+}
+
+.shape-3 {
+    width: 30vw;
+    height: 30vw;
+    background: rgba(16, 185, 129, 0.2); /* Emerald glow */
+    bottom: 25%;
+    right: 15%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Glassmorphism Container */
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface-color);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); /* Safari support */
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 48px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    
+    /* Reveal Entry Animation */
+    transform: translateY(20px);
+    opacity: 0;
+    animation: slideUpFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpFade {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Header Section */
+.login-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    /* Beautiful Text Gradient */
+    background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.login-header p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* Modern Input Groups with Floating Labels */
+.input-group {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.input-group .icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+    font-size: 16px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px 16px 16px 48px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-group input:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    /* Subtle glow on focus */
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    background: rgba(15, 23, 42, 0.8);
+}
+
+.input-group input:focus ~ .icon,
+.input-group input:not(:placeholder-shown) ~ .icon {
+    color: var(--primary-color);
+}
+
+/* Floating Label Logic */
+.input-group label {
+    position: absolute;
+    left: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 15px;
+    pointer-events: none; /* Let clicks pass through to input */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+    top: 0px; /* Float up */
+    left: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    /* Create an opaque background for label to overlap input border seamlessly */
+    background: #141c2f; 
+    padding: 0 6px;
+    border-radius: 4px;
+    color: var(--primary-color);
+}
+
+.input-group input:not(:placeholder-shown):not(:focus) ~ label {
+    color: var(--text-secondary);
+}
+
+/* Password Visibility Toggle */
+.password-toggle {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px; /* Easier to click */
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-toggle:hover {
+    color: var(--text-primary);
+}
+
+/* Error States */
+.error-message {
+    color: var(--error-color);
+    font-size: 12px;
+    margin-top: 6px;
+    margin-left: 4px;
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-group.error input {
+    border-color: var(--error-color);
+    animation: shake 0.4s ease-in-out;
+}
+
+.input-group.error input:focus {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);
+}
+
+.input-group.error .icon {
+    color: var(--error-color);
+}
+
+.input-group.error input:focus ~ label,
+.input-group.error input:not(:placeholder-shown) ~ label {
+    color: var(--error-color);
+}
+
+.input-group.error .error-message {
+    height: 14px;
+    opacity: 1;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+}
+
+/* Form Actions (Remember Me & Forgot Pass) */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+/* Custom Checkbox */
+.remember-me {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    user-select: none;
+    transition: color 0.2s ease;
+}
+
+.remember-me:hover {
+    color: var(--text-primary);
+}
+
+.remember-me input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    height: 18px;
+    width: 18px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-right: 8px;
+    position: relative;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.remember-me:hover input ~ .checkmark {
+    border-color: rgba(255,255,255,0.4);
+}
+
+.remember-me input:checked ~ .checkmark {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Check icon using pure CSS */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.remember-me input:checked ~ .checkmark:after {
+    display: block;
+    animation: checkmarkIn 0.3s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+@keyframes checkmarkIn {
+    0% { transform: rotate(45deg) scale(0); opacity: 0; }
+    50% { transform: rotate(45deg) scale(1.2); opacity: 1; }
+    100% { transform: rotate(45deg) scale(1); opacity: 1; }
+}
+
+.forgot-password {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #818cf8; /* Lighter Indigo */
+    text-shadow: 0 0 12px rgba(129, 140, 248, 0.5);
+}
+
+/* Primary Submit Button */
+.submit-btn {
+    width: 100%;
+    height: 54px; /* Fixed height to prevent jumping */
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+/* Button Hover Ripple / Glow */
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.6);
+}
+
+.submit-btn:hover::before {
+    left: 100%;
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Loading Spinner inside Button */
+.loader {
+    width: 22px;
+    height: 22px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
+    position: absolute;
+}
+
+.loader.hidden {
+    display: none;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.btn-text {
+    transition: opacity 0.3s ease;
+}
+
+.btn-text.hidden {
+    opacity: 0;
+}
+
+/* Social Login Alternatives */
+.social-login {
+    text-align: center;
+}
+
+.social-login p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    position: relative;
+    margin-bottom: 24px;
+}
+
+/* Decorative lines beside text */
+.social-login p::before,
+.social-login p::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 28%;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.social-login p::before { left: 0; }
+.social-login p::after { right: 0; }
+
+.social-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.social-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.3);
+}
+
+.social-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Brand specific hover colors */
+.social-btn.google:hover { border-color: #ea4335; color: #ea4335; }
+.social-btn.apple:hover { border-color: #f8fafc; color: #f8fafc; }
+.social-btn.github:hover { border-color: #94a3b8; color: #94a3b8; }
+
+/* Footer Links */
+.login-footer {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.login-footer a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-left: 4px;
+    position: relative;
+}
+
+/* Animated Underline */
+.login-footer a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.login-footer a:hover {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+}
+
+.login-footer a:hover::after {
+    width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 40px 24px;
+        max-width: 90%;
+        border-radius: 20px;
+    }
+    
+    .social-login p::before,
+    .social-login p::after {
+        width: 20%;
+    }
+}
